@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>IndusBridge — Industrial supply, connected</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17241f;
+        --muted: #64716b;
+        --line: #e2e7e1;
+        --paper: #fff;
+        --canvas: #f5f6f2;
+        --green: #176b4a;
+        --green-dark: #10553a;
+        --lime: #d7ed70;
+        --serif: Georgia, "Times New Roman", serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: var(--canvas); }
+      button, input, select, textarea { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; text-decoration: none; }
+      button { cursor: pointer; }
+      .shell { max-width: 1280px; margin: auto; padding: 0 42px; }
+      .topbar { height: 76px; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 760; letter-spacing: -.7px; }
+      .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 9px; font-size: 16px; }
+      .nav-links { display: flex; gap: 30px; color: #53615b; font-size: 13px; font-weight: 560; }
+      .nav-links a:hover { color: var(--green); }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 17px; border: 1px solid transparent; border-radius: 7px; background: var(--green); color: white; font-weight: 650; font-size: 13px; transition: background .15s, transform .15s; }
+      .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+      .button.secondary { background: white; color: var(--ink); border-color: var(--line); }
+      .button.secondary:hover { border-color: #b6c5ba; background: #f9fbf8; }
+      .hero { padding: 70px 0 52px; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 52px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.4px; text-transform: uppercase; }
+      .eyebrow:before { content: ""; width: 19px; height: 1px; background: currentColor; }
+      h1 { max-width: 690px; margin: 17px 0 18px; font-family: var(--serif); font-size: clamp(42px, 5.2vw, 68px); font-weight: 500; line-height: 1.02; letter-spacing: -2.7px; }
+      h1 em { color: var(--green); font-weight: 500; }
+      .hero-copy { max-width: 520px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+      .hero-actions { display: flex; gap: 11px; margin-top: 26px; }
+      .hero-proof { display: flex; gap: 24px; margin-top: 36px; color: var(--muted); font-size: 11px; }
+      .hero-proof strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 18px; }
+      .hero-art { position: relative; min-height: 310px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; background: #e9eee5; }
+      .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid #d5dfd2; border-radius: 50%; }
+      .hero-art:before { width: 330px; height: 330px; }
+      .hero-art:after { width: 240px; height: 240px; }
+      .art-core { z-index: 1; width: 160px; height: 160px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: white; box-shadow: 0 20px 50px #174b342e; }
+      .art-core span { font-size: 62px; font-weight: 250; letter-spacing: -6px; }
+      .orbit-label { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e8ece6; border-radius: 8px; background: white; box-shadow: 0 8px 22px #24372d0d; font-size: 11px; font-weight: 650; }
+      .orbit-label:before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a4ca54; }
+      .orbit-one { top: 50px; left: 28px; }
+      .orbit-two { top: 91px; right: 22px; }
+      .orbit-three { bottom: 56px; left: 46px; }
+      .orbit-four { right: 27px; bottom: 42px; }
+      .market { padding: 44px 0 76px; border-top: 1px solid var(--line); background: #fbfcfa; }
+      .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+      .section-kicker { color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; }
+      h2 { margin: 8px 0 0; font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -.8px; }
+      .section-note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+      .listing-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+      .filters { display: grid; grid-template-columns: minmax(200px, 1.7fr) repeat(3, minmax(130px, .75fr)); gap: 10px; margin-bottom: 20px; }
+      .field-wrap { position: relative; }
+      .field-wrap svg { position: absolute; top: 14px; left: 13px; width: 16px; height: 16px; color: #75827b; pointer-events: none; }
+      .filters input, .filters select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+      .filters input { padding-left: 38px; }
+      .filters input:focus, .filters select:focus, .form-control:focus { border-color: var(--green); box-shadow: 0 0 0 3px #176b4a14; }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .card { min-height: 248px; display: flex; flex-direction: column; padding: 19px; border: 1px solid var(--line); border-radius: 9px; background: white; transition: border-color .15s, transform .15s, box-shadow .15s; }
+      .card:hover { transform: translateY(-2px); border-color: #cbd6cc; box-shadow: 0 10px 25px #18271e09; }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .company-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 9px; background: #eef4e9; color: var(--green); font-size: 13px; font-weight: 780; letter-spacing: -.5px; }
+      .verified { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 20px; background: #edf6e9; color: #3b713a; font-size: 9px; font-weight: 700; }
+      .verified svg { width: 12px; height: 12px; }
+      .company-name { margin: 16px 0 3px; font-size: 15px; font-weight: 720; letter-spacing: -.2px; }
+      .company-meta { color: var(--muted); font-size: 11px; }
+      .card-description { min-height: 35px; margin: 12px 0 14px; color: #5e6a64; font-size: 11px; line-height: 1.6; }
+      .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; border-top: 1px solid #edf0ec; }
+      .tag { padding: 5px 7px; border-radius: 4px; background: #f3f5f1; color: #5d6862; font-size: 9px; font-weight: 620; }
+      .card-bottom .button { min-height: 32px; padding: 0 11px; font-size: 10px; }
+      .empty { grid-column: 1 / -1; padding: 50px 20px; border: 1px dashed #cfd8cf; border-radius: 9px; color: var(--muted); text-align: center; }
+      .empty strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 14px; }
+      .cta { padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 12px; background: #eaf0e5; }
+      .cta h2 { font-size: 27px; }
+      .cta p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+      footer { padding: 27px 0; border-top: 1px solid var(--line); background: white; color: var(--muted); font-size: 11px; }
+      .footer-row { display: flex; justify-content: space-between; gap: 18px; }
+      dialog { width: min(520px, calc(100% - 32px)); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 80px #10201533; }
+      dialog::backdrop { background: #17241f7a; backdrop-filter: blur(2px); }
+      .dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+      .dialog-head h2 { margin: 0; font-family: inherit; font-size: 18px; font-weight: 720; letter-spacing: -.3px; }
+      .dialog-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+      .close { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--muted); font-size: 18px; line-height: 1; }
+      .dialog-body { padding: 20px 24px 24px; }
+      .detail-summary { margin: 0 0 18px; color: #59665f; font-size: 13px; line-height: 1.65; }
+      .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+      .detail-item { padding: 12px; border-radius: 7px; background: #f5f7f3; }
+      .detail-item span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; }
+      .detail-item strong { font-size: 12px; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .form-group { margin-bottom: 14px; }
+      .form-group label { display: block; margin-bottom: 6px; color: #45524b; font-size: 11px; font-weight: 650; }
+      .form-control { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; outline: none; background: white; color: var(--ink); font-size: 12px; }
+      textarea.form-control { min-height: 82px; resize: vertical; }
+      .form-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+      .confirmation { display: none; margin-top: 12px; padding: 11px; border-radius: 6px; background: #edf6e9; color: #315d31; font-size: 12px; line-height: 1.5; }
+      .confirmation.show { display: block; }
+      @media (max-width: 850px) {
+        .shell { padding: 0 24px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+        .hero { padding-top: 52px; }
+        .hero-art { min-height: 270px; }
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .filters .field-wrap { grid-column: 1 / -1; }
+      }
+      @media (max-width: 560px) {
+        .shell { padding: 0 18px; }
+        .topbar { height: 65px; }
+        .nav-links { display: none; }
+        .nav .button { min-height: 37px; padding: 0 11px; font-size: 11px; }
+        .brand { font-size: 17px; }
+        .hero { padding: 42px 0 38px; }
+        h1 { font-size: 46px; letter-spacing: -1.9px; }
+        .hero-copy { font-size: 13px; }
+        .hero-proof { gap: 17px; }
+        .hero-art { min-height: 235px; }
+        .art-core { width: 125px; height: 125px; }
+        .art-core span { font-size: 48px; }
+        .orbit-label { padding: 8px 9px; font-size: 9px; }
+        .orbit-one { left: 10px; }
+        .orbit-two, .orbit-four { right: 8px; }
+        .orbit-three { left: 15px; }
+        .market { padding: 35px 0 48px; }
+        .section-head { align-items: flex-start; }
+        h2 { font-size: 29px; }
+        .listing-count { padding-top: 8px; }
+        .filters { grid-template-columns: 1fr; }
+        .filters .field-wrap { grid-column: auto; }
+        .cards { grid-template-columns: 1fr; }
+        .cta { align-items: flex-start; flex-direction: column; padding: 23px; }
+        .cta h2 { font-size: 24px; }
+        .footer-row { flex-direction: column; }
+        .form-row { grid-template-columns: 1fr; gap: 0; }
+        .dialog-head, .dialog-body { padding-right: 18px; padding-left: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav shell" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="IndusBridge home"><span class="brand-mark" aria-hidden="true">i</span>indusbridge</a>
+        <div class="nav-links">
+          <a href="#marketplace">Find suppliers</a>
+          <a href="#how-it-works">How it works</a>
+        </div>
+        <button class="button" type="button" data-open-rfq>Post an RFQ <span aria-hidden="true">&nbsp;↗</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero shell">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">The industrial exchange</div>
+            <h1>Make your next<br>great <em>supply</em> connection.</h1>
+            <p class="hero-copy">A better way for industrial buyers and trusted manufacturers to find each other, source with confidence, and keep business moving.</p>
+            <div class="hero-actions">
+              <a class="button" href="#marketplace">Explore suppliers <span aria-hidden="true">&nbsp;→</span></a>
+              <button class="button secondary" type="button" data-open-rfq>Post a requirement</button>
+            </div>
+            <div class="hero-proof" aria-label="Marketplace highlights">
+              <div><strong>2,400+</strong>verified suppliers</div>
+              <div><strong>38</strong>industrial categories</div>
+              <div><strong>12</strong>countries connected</div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="orbit-label orbit-one">Precision parts</span>
+            <span class="orbit-label orbit-two">Verified makers</span>
+            <span class="orbit-label orbit-three">Bulk materials</span>
+            <span class="orbit-label orbit-four">Global sourcing</span>
+            <div class="art-core"><span>i.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="market" id="marketplace">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Built for industry</div>
+              <h2>Find your next supplier</h2>
+              <p class="section-note">Explore verified manufacturers and industrial partners.</p>
+            </div>
+            <div class="listing-count" id="result-count" aria-live="polite"></div>
+          </div>
+          <div class="filters" role="search" aria-label="Filter suppliers">
+            <div class="field-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+              <input id="search" type="search" placeholder="Search products, materials, or suppliers" aria-label="Search suppliers">
+            </div>
+            <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+            <select id="region" aria-label="Filter by region">
+              <option value="">All regions</option>
+              <option>North America</option><option>Europe</option><option>Asia Pacific</option>
+            </select>
+            <select id="certification" aria-label="Filter by certification">
+              <option value="">Any certification</option>
+              <option>ISO 9001</option><option>IATF 16949</option><option>AS9100</option><option>ISO 14001</option>
+            </select>
+          </div>
+          <div class="cards" id="supplier-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="shell" id="how-it-works" style="padding-top: 0; padding-bottom: 54px">
+        <div class="cta">
+          <div>
+            <div class="section-kicker">For procurement teams</div>
+            <h2>Have a requirement to fill?</h2>
+            <p>Share what you need and start a conversation with qualified suppliers.</p>
+          </div>
+          <button class="button" type="button" data-open-rfq>Post your RFQ <span aria-hidden="true">&nbsp;→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-row">
+        <span class="brand"><span class="brand-mark" aria-hidden="true">i</span>indusbridge</span>
+        <span>Connecting industry. Building what’s next.</span>
+        <span>© 2025 IndusBridge</span>
+      </div>
+    </footer>
+
+    <dialog id="supplier-dialog" aria-labelledby="supplier-dialog-title">
+      <div class="dialog-head">
+        <div><h2 id="supplier-dialog-title"></h2><p id="supplier-dialog-meta"></p></div>
+        <button class="close" type="button" data-close-dialog aria-label="Close supplier details">×</button>
+      </div>
+      <div class="dialog-body">
+        <p class="detail-summary" id="supplier-dialog-description"></p>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Specialty</span><strong id="supplier-dialog-category"></strong></div>
+          <div class="detail-item"><span>Certifications</span><strong id="supplier-dialog-certifications"></strong></div>
+        </div>
+        <button class="button" type="button" id="supplier-inquiry">Send an inquiry <span aria-hidden="true">&nbsp;→</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="rfq-dialog" aria-labelledby="rfq-title">
+      <div class="dialog-head">
+        <div><h2 id="rfq-title">Post a requirement</h2><p>Tell suppliers what you’re looking for.</p></div>
+        <button class="close" type="button" data-close-dialog aria-label="Close RFQ form">×</button>
+      </div>
+      <form class="dialog-body" id="rfq-form">
+        <div class="form-group">
+          <label for="rfq-product">Product or service</label>
+          <input class="form-control" id="rfq-product" name="product" required maxlength="120" placeholder="e.g. Stainless steel fasteners">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rfq-quantity">Estimated quantity</label>
+            <input class="form-control" id="rfq-quantity" name="quantity" required maxlength="80" placeholder="e.g. 5,000 units">
+          </div>
+          <div class="form-group">
+            <label for="rfq-email">Work email</label>
+            <input class="form-control" id="rfq-email" name="email" type="email" required maxlength="254" placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="rfq-details">Additional details <span style="font-weight: 400">(optional)</span></label>
+          <textarea class="form-control" id="rfq-details" name="details" maxlength="1000" placeholder="Specifications, delivery timeline, or other requirements"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button" type="submit">Submit requirement</button>
+        </div>
+        <div class="confirmation" id="rfq-confirmation" role="status"></div>
+      </form>
+    </dialog>
+
+    <script>
+      const suppliers = [
+        { id: 1, name: "Northstar Precision", initials: "NP", category: "Precision Manufacturing", region: "North America", location: "Cleveland, Ohio", certifications: ["ISO 9001", "AS9100"], specialty: "CNC machining · Aerospace components", description: "High-tolerance CNC machining and engineered components for aerospace, medical, and industrial applications. Flexible production runs from prototype to scale.", lead: "2–4 weeks" },
+        { id: 2, name: "Aurelia Metals Group", initials: "AM", category: "Metals & Alloys", region: "Europe", location: "Birmingham, UK", certifications: ["ISO 9001", "ISO 14001"], specialty: "Specialty alloys · Sheet and bar", description: "Reliable sourcing and processing of specialty metals, stainless steel, and engineered alloys, supported by full material traceability.", lead: "1–3 weeks" },
+        { id: 3, name: "Pacific Circuit Works", initials: "PC", category: "Electronics", region: "Asia Pacific", location: "Penang, Malaysia", certifications: ["ISO 9001", "IATF 16949"], specialty: "PCB assembly · Electronics manufacturing", description: "End-to-end electronics manufacturing partner, from PCB assembly and component sourcing to tested, ready-to-ship products.", lead: "3–5 weeks" },
+        { id: 4, name: "Evergreen Industrial Supply", initials: "EI", category: "Industrial Supplies", region: "North America", location: "Toronto, Canada", certifications: ["ISO 9001"], specialty: "MRO · Fasteners and safety supplies", description: "A dependable source for maintenance, repair, and operations essentials, with broad inventory and responsive order support.", lead: "3–7 days" },
+        { id: 5, name: "Kestrel Motion Systems", initials: "KM", category: "Machinery & Equipment", region: "Europe", location: "Stuttgart, Germany", certifications: ["ISO 9001", "IATF 16949"], specialty: "Motion control · Industrial automation", description: "Precision motion and automation components designed for demanding production environments, with engineering support from concept through delivery.", lead: "2–6 weeks" },
+        { id: 6, name: "Meridian Polymer Technologies", initials: "MP", category: "Plastics & Polymers", region: "Asia Pacific", location: "Osaka, Japan", certifications: ["ISO 9001", "ISO 14001"], specialty: "Engineering plastics · Custom molding", description: "Custom-molded polymer components and engineered resins for industrial, automotive, and consumer product manufacturers.", lead: "2–4 weeks" }
+      ];
+
+      const list = document.querySelector("#supplier-list");
+      const categoryFilter = document.querySelector("#category");
+      const searchInput = document.querySelector("#search");
+      const regionFilter = document.querySelector("#region");
+      const certificationFilter = document.querySelector("#certification");
+      const dialogs = [...document.querySelectorAll("dialog")];
+      let selectedSupplier = null;
+
+      [...new Set(suppliers.map((supplier) => supplier.category))].sort().forEach((category) => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.append(option);
+      });
+
+      function renderSuppliers() {
+        const term = searchInput.value.trim().toLowerCase();
+        const matches = suppliers.filter((supplier) => {
+          const searchable = [supplier.name, supplier.category, supplier.region, supplier.location, supplier.specialty, supplier.description, ...supplier.certifications].join(" ").toLowerCase();
+          return searchable.includes(term)
+            && (!categoryFilter.value || supplier.category === categoryFilter.value)
+            && (!regionFilter.value || supplier.region === regionFilter.value)
+            && (!certificationFilter.value || supplier.certifications.includes(certificationFilter.value));
+        });
+
+        document.querySelector("#result-count").textContent = `${matches.length} ${matches.length === 1 ? "supplier" : "suppliers"}`;
+        if (!matches.length) {
+          list.innerHTML = '<div class="empty"><strong>No suppliers found</strong>Try another search or clear one of your filters.</div>';
+          return;
+        }
+
+        list.replaceChildren(...matches.map((supplier) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="company-icon" aria-hidden="true">${supplier.initials}</div>
+              <span class="verified"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.1 3.1L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span>
+            </div>
+            <h3 class="company-name"></h3>
+            <div class="company-meta"></div>
+            <p class="card-description"></p>
+            <div class="card-bottom"><span class="tag"></span><button class="button secondary" type="button">View supplier</button></div>`;
+          card.querySelector(".company-name").textContent = supplier.name;
+          card.querySelector(".company-meta").textContent = `${supplier.location} · ${supplier.region}`;
+          card.querySelector(".card-description").textContent = supplier.specialty;
+          card.querySelector(".tag").textContent = supplier.category;
+          card.querySelector("button").addEventListener("click", () => openSupplier(supplier));
+          return card;
+        }));
+      }
+
+      function openSupplier(supplier) {
+        selectedSupplier = supplier;
+        document.querySelector("#supplier-dialog-title").textContent = supplier.name;
+        document.querySelector("#supplier-dialog-meta").textContent = `${supplier.location} · ${supplier.region} · Typical lead time ${supplier.lead}`;
+        document.querySelector("#supplier-dialog-description").textContent = supplier.description;
+        document.querySelector("#supplier-dialog-category").textContent = supplier.category;
+        document.querySelector("#supplier-dialog-certifications").textContent = supplier.certifications.join(", ");
+        document.querySelector("#supplier-dialog").showModal();
+      }
+
+      document.querySelectorAll("[data-open-rfq]").forEach((button) => button.addEventListener("click", () => {
+        document.querySelector("#rfq-confirmation").classList.remove("show");
+        document.querySelector("#rfq-dialog").showModal();
+      }));
+      document.querySelectorAll("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+      [searchInput, categoryFilter, regionFilter, certificationFilter].forEach((control) => control.addEventListener(control === searchInput ? "input" : "change", renderSuppliers));
+      document.querySelector("#supplier-inquiry").addEventListener("click", () => {
+        document.querySelector("#supplier-dialog").close();
+        document.querySelector("#rfq-product").value = selectedSupplier ? selectedSupplier.category : "";
+        document.querySelector("#rfq-dialog").showModal();
+      });
+      document.querySelector("#rfq-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!event.currentTarget.reportValidity()) return;
+        const product = document.querySelector("#rfq-product").value.trim();
+        const confirmation = document.querySelector("#rfq-confirmation");
+        confirmation.textContent = `Your requirement for ${product} has been recorded in this demo. A live exchange would now match it with relevant suppliers.`;
+        confirmation.classList.add("show");
+        event.currentTarget.reset();
+      });
+
+      renderSuppliers();
+    </script>
+  </body>
+</html>
