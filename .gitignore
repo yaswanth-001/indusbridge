@@ -1,0 +1,14 @@
+node_modules/
+target/
+.env
+*.log
+
+desktop.ini
+.env.*
+
+/IndusBridge-Deploy.zip
+/IndusBridge-Windows.zip
+/IndusBridge-Windows-v2.zip
+/IndusBridge-Complete.zip
+/IndusBridge.jar
+/IndusBridge-Preview.html

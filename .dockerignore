@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!frontend/
+!frontend/*.jsx
+!frontend/*.css
+!frontend/*.mjs
+!frontend/*.cjs
+!frontend/api/
+!frontend/api/**
+!frontend/index.html
+!frontend/package.json
+
