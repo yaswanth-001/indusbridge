@@ -1,0 +1,16 @@
+.marketBar{background:white;border-bottom:1px solid #d8e2ec}
+.marketBar>div{width:min(1200px,92%);margin:auto;display:flex;gap:12px}
+.marketBar button{color:#526379;padding:16px 12px;border-radius:0;border-bottom:3px solid transparent}
+.marketBar button[aria-pressed=true]{color:#132e45;border-color:#f47640;background:#fff7f1}
+.marketBar button[aria-pressed=true] svg{color:#c44912}
+.market .layout{align-items:start}
+.market article{overflow-wrap:anywhere}
+.market h3{display:flex;align-items:center;gap:10px;margin:25px 0 10px}
+.rate{font-size:20px;font-weight:650}.rate span{font-size:13px;color:#637084;margin-left:12px;font-weight:400}
+.review,.hold,.reserve{padding:18px;background:#fff4e6;border-radius:9px;margin:18px 0}
+.reserve{background:#f1f5f9}.reserve label{margin-top:0}.reserve b{font-size:16px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.record{padding:18px 0;border-top:1px solid #e0e5ed}.record button{font-size:13px}
+.market article>div>.spread svg{height:25px;width:25px;color:#466680}
+@media(max-width:740px){.marketBar>div{display:grid;grid-template-columns:1fr 1fr;gap:0}.marketBar button{font-size:13px;padding:10px 4px}.market article{padding:17px}.market .actions{flex-wrap:wrap}.market .spread{flex-wrap:wrap}.market .stack{overflow:auto}}
+@media print{.marketBar{display:none}}

@@ -1,0 +1,21 @@
+.compare,.actions,.terms,.badges,.notice,.offer,.badges em {display:flex;align-items:center;gap:8px}
+.compare,.notice,.offer{justify-content:space-between;flex-wrap:wrap}
+.compare{font-size:13px;color:#5b6a7e;margin:18px 0 4px}
+.compare select{border:1px solid #d8dfe8;padding:8px;border-radius:6px;background:white}
+.quote{padding:17px 0;border-top:1px solid #dfe6ed;margin-top:10px}
+.terms{display:grid;grid-template-columns:2fr 1fr 1fr 1.05fr;gap:15px}
+.terms small{display:block;margin-bottom:5px}
+.badges{flex-wrap:wrap;margin-top:5px}
+.badges em{font:600 12px "Segoe UI",sans-serif;color:#08765f;gap:3px}
+.badges svg{width:15px}
+.actions{justify-content:flex-end;margin-top:10px}
+.actions button,.printButton{border:1px solid #d8e0ea;font-size:13px}
+.solid{background:#163854;color:white}
+.solid:hover{background:#235883}
+.notice,.offer{background:#fff4e7;border-radius:8px;padding:12px;margin-top:10px;font-size:13px}
+.notice button{padding:6px}
+.offer label{margin:0}
+.printOrder{display:none}
+.printButton{margin-bottom:12px}
+@media(max-width:700px){.terms{grid-template-columns:repeat(3,1fr);font-size:13px}.terms>div:first-child{grid-column:1/-1}.terms strong{overflow-wrap:anywhere}.actions{flex-wrap:wrap}}
+@media print{header,aside,.heading,.spec,footer,.detail section>*:not(.printOrder){display:none!important}.printOrder{display:block}body{background:white}main,.detail,.layout,section{display:block;width:100%;border:none;padding:0;margin:0;box-shadow:none}}

@@ -1,0 +1,16 @@
+.finder{width:min(1200px,92%);margin:16px auto 0;color:#225477}
+.finder summary,.insights strong{display:flex;align-items:center;gap:8px;font-weight:650}
+.finder summary{cursor:pointer;width:fit-content}
+.finder input,.criteria input,.draft textarea{font:inherit;color:#183148;border:1px solid #bed0de;background:white;padding:9px 11px;border-radius:6px;display:block;width:100%;margin-top:6px}
+.finder input{max-width:540px;margin-top:12px}
+.finder button{flex-wrap:wrap}
+.insights,.draft{background:#eff7f8;border:1px solid #d1e6e9;border-radius:10px;padding:16px;color:#235260;line-height:1.45;font-size:13px}
+.insights p{display:block;margin:8px 0}
+.criteria{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.criteria label{font-size:12px;font-weight:600}
+.draft textarea{resize:vertical}
+.draft button{color:#17596e;padding-left:0}
+
+
+
+@media print{.finder,.insights{display:none}}

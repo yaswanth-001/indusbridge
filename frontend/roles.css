@@ -1,0 +1,7 @@
+.lobby{max-width:1080px;padding:clamp(24px,5vw,64px) 0}
+.lobby h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:10px 0}
+.lobby p{color:#546779;line-height:1.55;font-weight:400}
+.metrics{display:grid;gap:18px;margin:28px 0;grid-template-columns:repeat(4,1fr)}
+.auditRow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;padding:14px 0;border-top:1px solid #dde5eb;overflow-wrap:anywhere}
+@media(max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.auditRow{grid-template-columns:1fr}.bar{gap:8px;padding-bottom:10px}}

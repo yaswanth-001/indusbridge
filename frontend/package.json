@@ -1,0 +1,17 @@
+{
+  "name": "indusbridge",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test flow.test.mjs exchange.test.mjs intelligence.test.mjs proxy.test.cjs session.test.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.577.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}
+

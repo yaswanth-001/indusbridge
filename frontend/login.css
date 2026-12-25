@@ -1,0 +1,39 @@
+.loginPage{display:grid;grid-template-columns:46% 54%;min-height:100svh;background:#fff}
+.intro{background:radial-gradient(ellipse at 50% 65%,#174566,transparent 65%),#10283f;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vh,70px) 5vw;color:white}
+.introText{margin:clamp(28px,6vh,72px) 0 10px}
+.eyebrow,.figureCaption{font:600 11px/1.6 Consolas,monospace;letter-spacing:1.9px;text-transform:uppercase}
+.intro .eyebrow,.intro h1 span{color:#ff9360}
+.intro h1{font-size:clamp(36px,4.4vw,76px);line-height:1.06;letter-spacing:-.048em;margin:14px 0 18px}
+.intro p{max-width:430px;font-size:clamp(15px,1.2vw,19px);line-height:1.62;color:#c4d7e7}
+.intro .blueprint{height:auto;width:100%;max-height:39vh;align-self:center;margin:14px auto}
+.figureCaption{font-size:10px;color:#9db9cd}
+.access{display:grid;align-items:center;padding:36px 5vw}
+.accessInner{width:min(100%,456px);margin:auto}
+.access .eyebrow{color:#ab451b}
+.access h2{font-size:clamp(27px,2.6vw,38px);line-height:1.18;letter-spacing:-.04em;margin:8px 0}
+.access p{color:#556b7e;line-height:1.5;display:block}
+.access form{margin:24px 0;display:block}
+.access label{display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
+.credential{display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #c4d0da;border-radius:8px;color:#62788b}
+.credential:focus-within{outline:3px solid #ffd5be;border-color:#e77945}
+.credential input{border:0;outline:0;min-width:0;width:100%;height:45px;color:#142e45;background:transparent}
+.credential button{margin-right:-6px}
+.access .primary{width:100%;justify-content:center;margin-top:20px;min-height:46px;font-size:15px}
+.access p[role]{margin-top:12px}
+.access p[role=alert]{color:#a32e21}
+.demoList{border-top:1px solid #dce4ec;padding-top:20px}
+.demoList h3{font-size:17px;margin-bottom:6px}
+.demoList p code{display:inline-block;color:#14324b;background:#eaf1f7;font-weight:bold;padding:2px 7px;border-radius:4px;margin-left:4px}
+.accountGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.accountGrid button{background:#f7f9fb;border:1px solid #dce4ea;padding:10px 12px;text-align:left;font-size:13px;line-height:1.35;color:#18354c}
+.accountGrid button:hover,.accountGrid button[aria-pressed=true]{border-color:#ec8757;background:#fff5ee}
+.accountGrid button>svg{color:#356382}
+.accountGrid button[aria-pressed=true] svg{color:#b74414}
+.accountGrid button>svg:last-child{margin-left:auto}
+.accountGrid code{display:block;color:#576e83;font-size:12px;margin-top:2px;font-weight:400}
+.disclaimer{margin-top:14px;font-size:12px}
+.roles .accountName{font:600 13px "Segoe UI",sans-serif;background:transparent;color:#fff}
+.roles button{white-space:nowrap}
+@media(max-width:950px){.access{padding:30px 3vw}.intro{padding:40px 4vw}.accountGrid button{padding:9px;gap:6px}}
+@media(max-width:800px){.loginPage{display:block}.intro{padding:18px 6vw}.introText,.intro .blueprint,.figureCaption{display:none}.access{padding:26px 5vw}.access form{margin:18px 0}.bar{flex-wrap:wrap}.credential input{font-size:16px}}
+@media(max-width:430px){.accountGrid button{font-size:12px;padding:9px 7px}.accountGrid button>svg:last-child{display:none}.roles .accountName{font-size:11px}.roles button{padding:6px}.accountGrid button>svg{width:14px}.bar{padding-bottom:9px}}
