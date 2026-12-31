@@ -2,16 +2,18 @@ import Login,{Logo} from './Login.jsx'
 import {checkDemo,sessionCommand} from './session.mjs'
 import {Admin,roles} from "./Roles.jsx"
 import {Draft,Finder,Insights} from './Insights.jsx'
+import Copilot from './Copilot.jsx'
+import {currency} from './copilot.mjs'
 import {matches as matchText,compatible} from './intelligence.mjs'
 import Exchange,{MarketBar} from './Exchange.jsx'
 import {Quotes,PurchaseOrder} from './Quotes.jsx'
 import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Factory,Boxes,ClipboardList,Search,Plus,Building2,ArrowRight,X,Check,Clock3,ChevronRight,Layers,MapPin,LogOut} from 'lucide-react'
+import {Factory,Boxes,ClipboardList,Search,Plus,Building2,ArrowRight,X,Check,Clock3,ChevronRight,Layers,MapPin,LogOut,Sparkles} from 'lucide-react'
 import {seed,stages,change} from './demo.mjs'
 import './style.css'
 
-const money=n=>'₹'+n.toLocaleString('en-IN')
+const money=currency
 const suppliers=[['Vertex Precision','Pune','CNC machining','SS 304, aluminium'],['Delta Toolworks','Chennai','Turning, CNC machining','Bronze, SS 304'],['Axis Engineering','Hyderabad','CNC machining','SS 304, EN8 steel'],['Forge Works','Bengaluru','Turning, CNC machining','EN8 steel, bronze, SS 304']]
 const tabs=['Requests','Suppliers','Orders']
 let temporary
@@ -43,9 +45,9 @@ function Part({name}){
  <path d="M-76 -20H76 M0 -100V78" strokeDasharray="8 3 2 3" strokeWidth=".8"/>
  </g></svg>
 }
-function Field({label,name,max=80}){
+function Field({label,name,max=80,value}){
  const numeric=['days','quantity','price'].includes(name)
- return <label>{label}<input name={name} required {...(numeric?{type:'number',min:1,max}:{maxLength:80,pattern:'.*\\S.*'})}/></label>
+ return <label>{label}<input name={name} defaultValue={value} required {...(numeric?{type:'number',min:1,max}:{maxLength:80,pattern:'.*\\S.*'})}/></label>
 }
 export function App(){
  const [session,setSession]=useState(null)
@@ -90,13 +92,14 @@ export function App(){
   }catch{fail('Could not sign out. Please retry when connected.')}
   finally{wait(false)}
  }
- if(!session)return <Login initial={initial} submit={login} busy={pending} error={error} message={message}/>
+ if(!session)return <Login local={local} initial={initial} submit={login} busy={pending} error={error} message={message}/>
  return <Workspace actor={session.actor} initialRows={session.rows} logout={logout} pending={pending} logoutError={error}/>
 }
 
 export function Workspace({actor,initialRows,logout,pending,logoutError}){
  const [market,choose]=useState(roles[actor][1])
  const make=market==='make'
+ const [copilot,setCopilot]=useState(false),[listingId,setListingId]=useState(null),[draft,setDraft]=useState(null)
  const [items,set]=useState(initialRows),[id,pick]=useState(null),[page,go]=useState(0),[term,search]=useState(''),[modal,open]=useState(''),[saving,wait]=useState(false),[error,fail]=useState('')
  const buyer=actor==='buyer'
  const busy=saving||pending
@@ -104,7 +107,10 @@ export function Workspace({actor,initialRows,logout,pending,logoutError}){
  const rows=items.filter(r=>Boolean(r.stage)===(page===2)&&matches([r.title,r.material,r.process,'RFQ-'+(1045+r.id)].join(' ')))
  const r=rows.find(x=>x.id===id)||rows[0]
  const winner=r?.bids[r.winner]
- function nav(n){go(n);search('');pick(null);fail('')}
+ function nav(n){go(n);search('');pick(null);fail('');setCopilot(false)}
+ function selectMarket(kind){choose(kind);nav(0);setListingId(null)}
+ function openResult(kind,id){choose(kind);nav(0);if(kind==='make')pick(id);else setListingId(id)}
+ function createDraft(fields){selectMarket('make');setDraft(fields);open('create')}
  async function act(type,values={}){
   if(busy)return
   wait(true);fail('')
@@ -127,18 +133,18 @@ export function Workspace({actor,initialRows,logout,pending,logoutError}){
  return <>
  <header><div className="bar">
  <Logo/>
- {make&&<nav>{tabs.map((t,i)=>{const Icon=[ClipboardList,Factory,Boxes][i];return <button key={t} className={page===i?'active':''} onClick={()=>nav(i)}><Icon/>{t}</button>})}</nav>}
- <div className="roles"><span className="accountName">{roles[actor][0]}</span>
+ {make&&!copilot&&<nav>{tabs.map((t,i)=>{const Icon=[ClipboardList,Factory,Boxes][i];return <button key={t} className={page===i?'active':''} onClick={()=>nav(i)}><Icon/>{t}</button>})}</nav>}
+ <div className="roles">{['buyer','supplier','admin'].includes(actor)&&<button className="aiLaunch" aria-pressed={copilot} onClick={()=>setCopilot(v=>!v)}><Sparkles/> AI Copilot</button>}<span className="accountName">{roles[actor][0]}</span>
  <button disabled={busy} onClick={()=>logout()}><LogOut/>Sign out</button></div>
  </div></header>
  {logoutError&&<p role="alert">{logoutError}</p>}
- {actor==='admin'?<Admin local={local} items={items} busy={busy} error={error} reset={()=>act('reset')}/>:<>
+ {copilot?<Copilot actor={actor} items={items} suppliers={suppliers} local={local} close={()=>setCopilot(false)} openResult={openResult} createDraft={createDraft}/>:actor==='admin'?<Admin local={local} items={items} busy={busy} error={error} reset={()=>act('reset')}/>:<>
  {buyer&&<>
- <MarketBar market={market} choose={choose}/>
- <Finder choose={kind=>{choose(kind);nav(0)}}/></>}
- {!make?<Exchange actor={actor} key={actor+market} kind={market} local={local}/>:<>
+ <MarketBar market={market} choose={selectMarket}/>
+ <Finder choose={selectMarket}/></>}
+ {!make?<Exchange actor={actor} key={actor+market} kind={market} local={local} initialSelected={listingId}/>:<>
  <main><div className="heading"><div><div className="kicker">MAKEMATCH &nbsp; / &nbsp; {buyer?'NOVA MOTORS':'SUPPLIER VIEW'}</div><h1>{label}</h1></div>
- {buyer&&page===0&&<button className="primary" onClick={()=>open('create')}><Plus/>New request</button>}</div>
+ {buyer&&page===0&&<button className="primary" onClick={()=>{setDraft(null);open('create')}}><Plus/>New request</button>}</div>
  {error&&!modal&&<p role="alert">{error}</p>}
  <div className={page===1?'':'layout'}><aside>
  <div className="search"><Search/><input aria-label="Search" placeholder={page===1?'Search suppliers, cities or materials':'Search by part or material'} value={term} onChange={e=>search(e.target.value)}/></div>
@@ -158,7 +164,7 @@ export function Workspace({actor,initialRows,logout,pending,logoutError}){
  {winner?<section><PurchaseOrder request={r}/><h3>{winner.company} · {money(winner.price*r.quantity)}</h3><p>{money(winner.price)} per piece · {winner.days} days</p>
  {stages.slice(1).map((s,i)=><p key={s} className={i<r.stage?'done':''}>{i<r.stage?<Check/>:<Clock3/>}{s}</p>)}
  {r.stage===5?<b>Delivery confirmed</b>:buyer===(r.stage===4)?<button className="primary" disabled={busy} onClick={()=>act('advance',{index:r.stage})}>{buyer?'Confirm delivery':'Move to '+stages[r.stage+1]}<ArrowRight/></button>:<p>Switch to {buyer?'Supplier':'Buyer'} to {buyer?'update production for '+winner.company:'confirm delivery'}.</p>}</section>:
- <section>{buyer&&<Insights key={r.id} request={r} suppliers={suppliers}/>}<div className="spread"><h3>Supplier quotes ({r.bids.length})</h3>{!buyer&&!r.bids.some(b=>b.company==='Forge Works')&&<button className="primary" onClick={()=>open('bid')}>Quote as Forge Works</button>}</div>
+ <section>{buyer?<Insights key={r.id} request={r} suppliers={suppliers}/>:<div className="aiSupplierHint"><b><Sparkles/> Capability match</b><p>{compatible(r,suppliers[3][2],suppliers[3][3])?'Forge Works lists both the requested grade and process. Verify actual capacity before quoting.':'Forge Works does not list an exact process and grade match. Confirm capability before submitting a quote.'}</p></div>}<div className="spread"><h3>Supplier quotes ({r.bids.length})</h3>{!buyer&&!r.bids.some(b=>b.company==='Forge Works')&&<button className="primary" onClick={()=>open('bid')}>Quote as Forge Works</button>}</div>
  {!r.bids.length?(buyer?<button onClick={()=>logout('supplier')}>Sign in as Supplier to submit a quote <ArrowRight/></button>:<p>Be the first to quote.</p>):
  <Quotes key={r.id} request={r} act={act} open={open} busy={busy} buyer={buyer} switchRole={()=>logout(buyer?'supplier':'buyer')}/>}
  </section>}</article>}
@@ -167,8 +173,8 @@ export function Workspace({actor,initialRows,logout,pending,logoutError}){
  <h2>{modal==='create'?'New request':modal==='bid'?'Quote as Forge Works':'Award order?'}</h2>
  {error&&<p role="alert">{error}</p>}
  {typeof modal==='number'?<><p>{r.quantity} × {r.title} from {r.bids[modal-1].company} for {money(r.quantity*r.bids[modal-1].price)}. This closes the request.</p><button disabled={busy} className="primary" onClick={()=>act('award',{index:modal-1,price:r.bids[modal-1].price})}>Confirm award</button></>:
- <form onSubmit={submit}>{modal==='create'?<><Draft/><Field label="Part name" name="title"/><Field label="Material and grade" name="material"/><Field label="Process" name="process"/><Field label="Quantity" name="quantity" max={1000000}/></>:<Field label="Unit price (₹)" name="price" max={10000000}/>}
- <Field label={modal==='create'?'Maximum lead time (days)':'Lead time in days (max '+r.days+')'} name="days" max={modal==='create'?365:r.days}/>
+ <form onSubmit={submit}>{modal==='create'?<><Draft/><Field label="Part name" name="title" value={draft?.title}/><Field label="Material and grade" name="material" value={draft?.material}/><Field label="Process" name="process" value={draft?.process}/><Field label="Quantity" name="quantity" max={1000000} value={draft?.quantity}/></>:<Field label="Unit price (₹)" name="price" max={10000000}/>}
+ <Field label={modal==='create'?'Maximum lead time (days)':'Lead time in days (max '+r.days+')'} name="days" max={modal==='create'?365:r.days} value={modal==='create'?draft?.days:undefined}/>
  <button disabled={busy} className="primary">{modal==='create'?'Publish request':'Submit quote'}</button></form>}
  </article></div>}</>}</>}
  </>

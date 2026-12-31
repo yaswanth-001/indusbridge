@@ -1,10 +1,11 @@
 import {matches} from './intelligence.mjs'
+import {currency,listingAudit} from './copilot.mjs'
 import React, {useEffect,useState} from 'react'
 import {Boxes,CalendarDays,ChevronRight,Factory,Plus,Recycle,Search,Truck,Warehouse,X} from 'lucide-react'
 import {markets,fixtures,transact,today,duration} from './exchange.mjs'
 import './exchange.css'
 
-const money=n=>'₹'+n.toLocaleString('en-IN')
+const money=currency
 const icons={make:Factory,stock:Boxes,equipment:Warehouse,reuse:Recycle}
 const endpoint='/api/demo/exchanges'
 let cache,csrf
@@ -110,10 +111,10 @@ function Record({row,index,save,busy,buyer}){
   </div>
 }
 
-export default function Exchange({kind,local,actor}){
+export default function Exchange({kind,local,actor,initialSelected}){
   const buyer=actor==='buyer'
   const [rows,set]=useState([])
-  const [selected,pick]=useState()
+  const [selected,pick]=useState(initialSelected)
   const [term,search]=useState('')
   const [modal,open]=useState(false)
   const [busy,wait]=useState(true)
@@ -152,6 +153,7 @@ export default function Exchange({kind,local,actor}){
         <h2>{row.title}</h2><p>{row.details}</p>
         {row.approved&&<div className="rate">{money(row.price)} / {rental?'day':'kg'} <span>{rental?'Equipment rental':row.quantity+' kg available'}</span></div>}
         {(buyer||!row.approved)&&<Reserve row={row} busy={busy} save={save}/>}
+        <div className="aiSupplierHint"><b>Listing intelligence</b>{listingAudit(row).map(note=><p key={note}>{note}</p>)}</div>
         <h3><Truck/> {rental?'Bookings':'Transactions'} ({row.deals.length})</h3>
         {!row.deals.length&&<p>No transactions for this listing yet.</p>}
         {row.deals.map((_,i)=><Record buyer={buyer} key={i} index={i} row={row} save={save} busy={busy}/>).reverse()}

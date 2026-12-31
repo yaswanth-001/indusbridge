@@ -49,14 +49,27 @@ export function suggestMarket(query){
 
 export function extract(text){
  const s=normalize(text)
- const material=[['ss304','SS 304'],['en8','EN8 steel'],['bronze','Bronze'],['aluminium','Aluminium']].filter(([key])=>s.includes(key))
- const process=['cnc','turning'].filter(key=>s.includes(key))
- const title=text.match(/(?:^|\n)\s*(?:part|title)\s*:\s*([^\n;,]+)/i)?.[1]||s.match(/\b(?:flanged coupling|drive shaft|bearing sleeve|bracket|gear|bushing)s?\b/)?.[0]
+ const materialPatterns=[
+  [/\bss304\b/,'SS 304'],[/\b(?:ss|stainless steel)\s*[- ]?304l\b/,'SS 304L'],
+  [/\b(?:ss|stainless steel)\s*[- ]?316l\b/,'SS 316L'],[/\b(?:ss|stainless steel)\s*[- ]?316\b/,'SS 316'],
+  [/\ben8(?: steel)?\b/,'EN8 steel'],[/\bbronze\b/,'Bronze'],
+  [/\baluminium(?:\s+6061(?:[- ]t6)?)?\b/,'Aluminium'],[/\b(?:mild steel|ms steel)\b/,'Mild steel'],
+  [/\bcopper\b/,'Copper'],[/\bbrass\b/,'Brass'],[/\btitanium\b/,'Titanium']
+ ]
+ const processPatterns=[
+  [/\bcnc\b/,'CNC machining'],[/\bturning\b/,'Turning'],[/\bmilling\b/,'Milling'],
+  [/\blaser cutting\b/,'Laser cutting'],[/\bwelding\b/,'Welding'],[/\bgrinding\b/,'Grinding'],
+  [/\bcasting\b/,'Casting'],[/\bforging\b/,'Forging'],[/\binjection moulding\b|\binjection molding\b/,'Injection moulding']
+ ]
+ const material=materialPatterns.filter(([pattern])=>pattern.test(s))
+ const process=processPatterns.filter(([pattern])=>pattern.test(s))
+ const title=text.match(/(?:^|\n|;)\s*(?:part(?: name)?|title)\s*:\s*([^\n;,]+)/i)?.[1]||s.match(/\b(?:flanged coupling|drive shaft|bearing sleeve|mounting bracket|bracket|gear|bushing|housing|flange|plate|fastener|valve body)s?\b/)?.[0]
+ const qty=s.match(/\b(\d[\d,]*)\s*(?:pcs|pieces|units)\b/)||s.match(/\b(?:qty|quantity)\s*[:=]\s*(\d[\d,]*)\b/)||s.match(/^(?:qty[: ]+)?(\d[\d,]*)\s+(?=ss304|en8|bronze|aluminium|flanged|drive|bearing|bracket|gear|bushing)/)
+ const lead=s.match(/\b(\d+)\s*days?\b/)||s.match(/\b(?:lead time|delivery)\s*[:=]\s*(\d+)\b/)
  return {title:title?.trim().slice(0,80)||'',material:material.length===1?material[0][1]:'',
- process:process.length===1?(process[0]==='cnc'?'CNC machining':'Turning'):'',
- quantity:(s.match(/\b(\d[\d,]*)\s*(?:pcs|pieces|units)\b/)||s.match(/^(?:qty[: ]+)?(\d[\d,]*)\s+(?=ss304|en8|bronze|aluminium|flanged|drive|bearing|bracket|gear|bushing)/))?.[1].replaceAll(',','')||'',
- days:s.match(/\b(\d+)\s*days?\b/)?.[1]||''}
+ process:process.length===1?process[0][1]:'',quantity:qty?.[1].replaceAll(',','')||'',days:lead?.[1]||''}
 }
+
 export function compare(request,dayCost,budget){
  const {quantity,bids}=request
  const prices=bids.map(b=>b.price).sort((a,b)=>a-b)

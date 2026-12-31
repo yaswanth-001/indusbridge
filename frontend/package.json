@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test flow.test.mjs exchange.test.mjs intelligence.test.mjs proxy.test.cjs session.test.cjs"
+    "test": "node --test flow.test.mjs exchange.test.mjs intelligence.test.mjs copilot.test.mjs proxy.test.cjs session.test.cjs"
   },
   "dependencies": {
     "react": "19.2.4",

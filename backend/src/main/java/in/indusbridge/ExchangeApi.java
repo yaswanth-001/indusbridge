@@ -27,7 +27,7 @@ class ExchangeApi {
 
     @ExceptionHandler(ResponseStatusException.class)
     org.springframework.http.ResponseEntity<Map<String,String>> error(ResponseStatusException ex){
-        return org.springframework.http.ResponseEntity.status(ex.getStatusCode()).body(Map.of("message",ex.getReason()));
+        return org.springframework.http.ResponseEntity.status(ex.getStatusCode()).body(Map.of("message",java.util.Objects.toString(ex.getReason(),"Request rejected.")));
     }
 
     @ExceptionHandler(org.springframework.dao.OptimisticLockingFailureException.class)
