@@ -6,6 +6,7 @@
 !frontend/
 !frontend/*.jsx
 !frontend/*.css
+!frontend/*.jpg
 !frontend/*.mjs
 !frontend/*.cjs
 !frontend/api/

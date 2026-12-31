@@ -1,6 +1,6 @@
 # IndusBridge
 
-[Open the interactive demo](https://yaswanth-001.github.io/indusbridge/) | [Download the Windows app](https://github.com/yaswanth-001/indusbridge/releases/latest) | [React frontend](frontend/) | [Spring Boot backend](backend/)
+[Live Vercel demo](https://indusbridge-rosy.vercel.app/) | [Offline browser demo](https://yaswanth-001.github.io/indusbridge/) | [Download the Windows app](https://github.com/yaswanth-001/indusbridge/releases/latest) | [React frontend](frontend/) | [Spring Boot backend](backend/)
 
 IndusBridge connects manufacturers and suppliers across four markets. Compare bids for a custom part, reserve surplus stock, rent machinery or arrange collection of reusable materials.
 
@@ -29,6 +29,20 @@ Choose a credential card to fill in the form and click Sign in. Usernames are bu
 | Recycling Partner | List reusable materials and record approved collections |
 | Admin | Review session activity and material holds, reset MakeMatch |
 
+## AI Procurement Copilot
+
+Sign in as Buyer (or use **Explore as demo buyer**) and open **AI Copilot** in the top bar. The intelligence runs locally in React, including in the offline portfolio demo, rather than depending on a paid API or a running backend. When connected, it reads the visitor's actual Spring session records.
+
+| Tool | Try it |
+| --- | --- |
+| Sourcing assistant | Ask "Rent a forklift for 3 days under INR 10,000". It uses TF-IDF retrieval, synonyms and hard constraints (availability, quantity, date, budget, city and material grade), then shows actual matching records. Refine with "In Pune", "Cheapest", "Any budget", or "Clear filters". |
+| Quote intelligence | Compare order totals, delivery time, time-adjusted cost, supplier capabilities, current-price median, anomalies and a negotiation benchmark based on the lowest eligible current quote. |
+| RFQ analysis | Paste "Part: mounting bracket; SS 316L; Laser cutting; Quantity: 120; Lead time: 14". The local extractor flags missing/ambiguous fields and opens an editable draft; the buyer must publish it manually. |
+| Risk radar | Review no-quote or single-quote requests, pending negotiations, schedule buffer, price-review signals and material holds. |
+| Listing intelligence | See actual session stock commitments, 30-day equipment booking utilization, earliest unreserved day and simulated accepted reuse quantities. |
+
+Search uses text relevance, not calibrated probability. The assistant does not generate new suppliers, prices or orders, and is not a general-purpose LLM. Quotes and rental estimates are based on current demo data; shipping, taxes, production capacity, real supplier identities and compliance are not verified. Unapproved materials are never recommended for transfer. A recommendation cannot bypass role permissions, counteroffer rules, availability checks or human confirmation.
+
 ## Try the sourcing tools
 
 - Under Find the right market, enter “rent a forklift”. A nearest-neighbour classifier uses TF-IDF similarity against eight labelled examples. The model runs locally and may miss unfamiliar phrasing.
@@ -51,7 +65,7 @@ All six public accounts belong to the demo. Do not give them access to real data
 The demo allows one counteroffer per quote. A decline retains the original price. Pending counters block all awards on that request. An award must include the current price. The server checks the version of a request when saving concurrent changes. Supplier matching requires both the process and material to match exactly after normalizing common aliases, case and spaces. No capacity or availability is implied.
 
 ## Checks
-Run `npm test` in frontend for the static workflow and `mvn -f backend/pom.xml test` for Spring integration tests. The tests include stale prices, duplicate awards, visitor isolation, counteroffers and CSRF validation. The static and Java versions are separate demo implementations. Keep both test suites up to date when changing the workflow.
+Run `npm test` in frontend for the static workflow and `mvn -f backend/pom.xml test` for Spring integration tests. The tests include stale prices, duplicate awards, visitor isolation, counteroffers, CSRF validation, natural-language constraints, multi-turn refinement, listing holds, rental dates, quote analytics and RFQ extraction. The static and Java versions are separate demo implementations. Keep both test suites up to date when changing the workflow.
 
 ## Three more exchanges
 
@@ -72,6 +86,6 @@ Exchange.jsx renders the three markets. exchange.mjs supplies the standalone dat
 Use the same Git branch for both services. Push the full repository including frontend/api and backend/src. The docs folder is a separate browser-only preview.
 
 1. On Render, create a Docker web service at the repository root with ./Dockerfile or use render.yaml. Set SPRING_PROFILES_ACTIVE=production, DB_URL=jdbc:postgresql://HOST:5432/DATABASE?sslmode=require, DB_USER and DB_PASSWORD using a dedicated PostgreSQL database. Keep credentials on Render. Check /health for a successful response.
-2. On Vercel select frontend as the root, Other as the framework, npm run build as the build command and dist as the output. Use Node 22. Set RENDER_ORIGIN to the full Render HTTPS origin without /api, then deploy. The three Node functions in frontend/api forward session cookies and CSRF tokens to fixed Spring routes.
+2. On Vercel select frontend as the root, Other as the framework, npm run build as the build command and dist as the output. Use Node 22. Set RENDER_ORIGIN to the full Render HTTPS origin without /api, then deploy. For a portfolio-only Vercel build instead, leave RENDER_ORIGIN unset and set DEMO_MODE=offline; no Render or external AI service is required. The three Node functions in frontend/api forward session cookies and CSRF tokens to fixed Spring routes.
 3. Open the Vercel URL in a private window. Select Buyer and click Sign in. Confirm the footer says Temporary server session. Publish a request, sign out and sign back in to check it remains. A different private session should have its own sample records. Never upload dist alone for the connected version.
 
