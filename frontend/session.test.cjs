@@ -5,7 +5,7 @@ const {renderToStaticMarkup} = require('react-dom/server')
 const {buildSync} = require('esbuild')
 const bundle = buildSync({
   entryPoints:['app.jsx'],platform:'node',bundle:true,packages:'external',
-  loader:{'.css':'empty'},write:false,format:'cjs'
+  loader:{'.css':'empty','.jpg':'dataurl'},write:false,format:'cjs'
 })
 const entry={exports:{}}
 new Function('module','require',bundle.outputFiles[0].text)(entry,require)

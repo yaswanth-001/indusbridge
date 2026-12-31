@@ -7,6 +7,7 @@ esbuild.buildSync({
   absWorkingDir: __dirname,
   entryPoints: ["app.jsx"],
   bundle: true,
+  loader: { ".jpg": "dataurl" },
   minifySyntax: true,
   minifyWhitespace: true,
   define: { "process.env.NODE_ENV": JSON.stringify("production") },

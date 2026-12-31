@@ -2,16 +2,17 @@ import React,{useState} from 'react'
 import {Compass,ArrowRight,Scale} from 'lucide-react'
 import {markets} from './exchange.mjs'
 import {compare,extract,shortlist,suggestMarket} from './intelligence.mjs'
+import {currency} from './copilot.mjs'
 import './insights.css'
 
-const money=n=>'₹'+n.toLocaleString('en-IN')
+const money=currency
 
 export function Finder({choose}){
  const [query,set]=useState('')
  const result=suggestMarket(query)
  return <details className="finder">
   <summary><Compass/> Find the right market</summary>
-  <input aria-label="Describe a sourcing need" maxLength={250} value={query} onChange={e=>set(e.target.value)} placeholder="Try “rent a forklift” or “recycle cardboard”"/>
+  <input aria-label="Describe a sourcing need" maxLength={250} value={query} onChange={e=>set(e.target.value)} placeholder="Try rent a forklift or recycle cardboard"/>
   {query.trim()&&(result?<button onClick={e=>{
    e.currentTarget.closest('details').open=false
    choose(result.kind)
